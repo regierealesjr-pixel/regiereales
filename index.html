@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm - HTML5 & CSS</title>
+    <style>
+        /* Tag selector */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        
+        /* ID selector */
+        #main-header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+        
+        /* Class selector */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .main-content {
+            flex: 3;
+            margin-right: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 0;
+            background-color: #333;
+        }
+        
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        article {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        
+        #output {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        #dynamic-content {
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header">
+        <h1>Welcome to My Webpage</h1>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Section -->
+    <section class="container">
+        <!-- Article -->
+        <article class="main-content">
+            <h2>Article Title</h2>
+            <p>This is the main article content. It demonstrates proper HTML5 structure.</p>
+            <div>
+                <h3>Part II - JavaScript Demo</h3>
+                <p>Student Name: <span id="output"></span></p>
+                <p>Course: <span id="course"></span></p>
+                
+                <!-- Button for alert -->
+                <button onclick="showAlert()">Click for Alert!</button>
+                
+                <!-- User Input -->
+                <p>Enter text: <input type="text" id="userInput" placeholder="Type here..."></p>
+                <button onclick="displayInput()">Display Input</button>
+                <p>Dynamic Content: <span id="dynamic-content">Waiting for input...</span></p>
+            </div>
+        </article>
+        
+        <!-- Aside (Sidebar) -->
+        <aside class="sidebar">
+            <h3>Sidebar</h3>
+            <p>This is aside content. Useful for ads or extra info.</p>
+        </aside>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Student Webpage</p>
+    </footer>
+
+    <script>
+        // Part II A: Variables and Output
+        let studentName = "Student Name";
+        let courseName = "Web Development";
+        document.getElementById('output').textContent = studentName;
+        document.getElementById('course').textContent = courseName;
+
+        // Part II B: Button Function - Alert
+        function showAlert() {
+            alert("Button clicked! Hello from JavaScript.");
+        }
+
+        // Part II C: User Input
+        function displayInput() {
+            let input = document.getElementById('userInput').value;
+            if (input) {
+                alert("You entered: " + input);
+            }
+        }
+
+        // Part II D: Event Handling - Dynamic change
+        document.getElementById('userInput').addEventListener('input', function() {
+            let value = this.value;
+            let dynamic = document.getElementById('dynamic-content');
+            dynamic.textContent = value || "Waiting for input...";
+            if (value.length > 0) {
+                dynamic.style.color = '#FF5722';
+            } else {
+                dynamic.style.color = '#333';
+            }
+        });
+    </script>
+</body>
+</html>
